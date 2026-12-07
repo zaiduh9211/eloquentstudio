@@ -354,7 +354,7 @@ function setupInkDodge() {
    Leave url as '' to show a "Coming soon" frame.
    Copy a line to add more games. */
 const UNITY_GAMES = [
-  { title: 'Gravizone', description: 'A prototype of our underdevelopment project in which you can control gravity', url: 'gravizone.vercel.app' },
+  { title: 'Gravizone', description: 'A prototype of our underdevelopment project in which you can control gravity', url: 'https://gravizone.vercel.app' },
   { title: 'Flappy bird', description: 'A Remake of flappy bird.', url: 'https://esflappybird.netlify.app' },
   { title: 'Numbermerging', description: 'Merging numbers to discover more about math.', url: 'https://esnumbermerging.netlify.app' },
   { title: 'Ballventure', description: 'An arcade game ob the ball.', url: 'https://esballrun.netlify.app' },
