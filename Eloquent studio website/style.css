@@ -1,0 +1,411 @@
+/* ==========================================================================
+   Eloquent Studio – styles
+   1. Tokens   2. Base   3. Banner & nav   4. Pages   5. Home   6. About
+   7. Journal & legal   8. Games   9. Forms   10. Social icons   11. Footer
+   12. Cookie notice   13. Animations   14. Responsive & reduced motion
+   ========================================================================== */
+
+/* 1. Tokens ---------------------------------------------------------------- */
+:root {
+  --bg: #0a0a0a;
+  --ink: #f4f2ee;
+  --mute: #a9a6a0;
+  --line: #2b2b2b;
+  --panel: #151515;
+
+  --red: #ee1c2e;
+  --yel: #f7c313;
+  --blu: #2f4bff;
+  --grn: #2ec34a;
+  --pur: #9b2fd0;
+
+  --foot: #fff;
+  --footink: #111;
+
+  color-scheme: dark;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f6f4f0;
+    --ink: #141414;
+    --mute: #5d5a55;
+    --line: #d8d4cc;
+    --panel: #fff;
+    color-scheme: light;
+  }
+}
+
+/* Accent helpers: set the --c colour used by borders on rows, cards, articles */
+.accent-red    { --c: var(--red); }
+.accent-yellow { --c: var(--yel); }
+.accent-blue   { --c: var(--blu); }
+
+/* 2. Base ------------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: inherit; }
+
+html { scroll-padding-top: 70px; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.05rem/1.65 Karla, system-ui, sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: Dosis, sans-serif;
+  font-weight: 300;
+  letter-spacing: .04em;
+  line-height: 1.1;
+  margin: 0 0 .5em;
+}
+h1 { font-size: clamp(2.4rem, 7vw, 5rem); }
+h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+h3 { font-size: 1.5rem; font-weight: 600; }
+
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--yel); outline-offset: 3px; }
+
+.muted { color: var(--mute); }
+.lead  { max-width: 38em; color: var(--mute); }
+
+.btn {
+  display: inline-block;
+  font: 600 1.1rem Dosis, sans-serif;
+  letter-spacing: .08em;
+  background: var(--red);
+  color: #fff;
+  border: 0;
+  padding: .85rem 1.6rem;
+  border-radius: 4px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .2s, background .2s;
+}
+.btn:hover { background: #c9101f; transform: translateY(-3px) rotate(-1deg); }
+.btn.alt {
+  background: transparent;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  margin-left: .6rem;
+}
+
+/* 3. Banner & navigation --------------------------------------------------- */
+.banner {
+  background: #000 url(images/image1.png) center / auto 100% no-repeat;
+  height: clamp(70px, 15vw, 200px);
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .4rem 1rem;
+  padding-top: calc(.4rem + env(safe-area-inset-top, 0px));
+  background: #000;
+  border-bottom: 1px solid #222;
+  color: #f4f2ee;
+}
+nav img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition: transform .7s;
+}
+nav img:hover { transform: rotate(360deg); }
+
+nav .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+  margin-left: auto;
+}
+nav a {
+  font-family: Dosis, sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: .08em;
+  text-decoration: none;
+  padding: .4rem .9rem;
+  border-bottom: 3px solid transparent;
+  transition: border-color .2s, transform .2s;
+}
+nav a:hover { border-color: var(--yel); transform: translateY(-2px); }
+nav a.on    { border-color: var(--red); }
+
+/* 4. Pages (only the page matching the URL hash is shown) ------------------ */
+.page {
+  display: none;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+}
+.page.show { display: block; animation: pageIn .55s ease both; }
+
+/* 5. Home ------------------------------------------------------------------ */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 62vh;
+  flex-direction: column;
+  justify-content: center;
+  max-width: none;
+  padding-left: max(1.25rem, calc((100vw - 1050px) / 2));
+  cursor: crosshair;
+}
+.hero.show { display: flex; }
+.hero p { max-width: 34em; color: var(--mute); }
+.hero > *:not(.sp) { position: relative; z-index: 1; }
+
+.hero > h1 { animation: rise .9s .1s cubic-bezier(.2, .8, .2, 1) both; }
+.hero > p,
+.hero > div { animation: rise .9s .35s cubic-bezier(.2, .8, .2, 1) both; }
+.hero .btn:not(.alt) { animation: pulse 2.6s 1.6s infinite; }
+
+.hint { font-size: .9rem; color: var(--mute); margin-top: 1.5rem; }
+.services { margin-top: 3rem; }
+
+/* Floating background blobs */
+.hero > .fl {
+  position: absolute;
+  border-radius: 50% 45% 55% 40%;
+  opacity: .45;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  animation: float 10s ease-in-out infinite;
+}
+.fl-1 { width: 90px;  height: 90px;  background: var(--blu); right: 12%; top: 12%; }
+.fl-2 { width: 140px; height: 140px; background: var(--yel); right: 5%;  top: 48%; animation-delay: -3s; }
+.fl-3 { width: 60px;  height: 60px;  background: var(--red); right: 26%; top: 68%; animation-delay: -6s; }
+.fl-4 { width: 44px;  height: 44px;  background: var(--grn); right: 34%; top: 20%; animation-delay: -8s; }
+
+/* Click splats (created by script.js) */
+.sp {
+  position: absolute;
+  border-radius: 50% 45% 55% 40%;
+  transform: translate(-50%, -50%) scale(0);
+  /* pop in, stay for 4s, then fade out during the 5th second (script.js removes it at 5s) */
+  animation:
+    pop .5s cubic-bezier(.2, 1.6, .4, 1) forwards,
+    splatFade 1s 4s linear forwards;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: .85;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+.cols > div { border-left: 3px solid var(--c); padding-left: 1rem; }
+
+/* 6. About ----------------------------------------------------------------- */
+.founders { margin-top: 2.5rem; }
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 1.5rem 3rem;
+  padding: 1.6rem 0;
+  border-top: 3px solid var(--c);
+  transition: padding-left .3s;
+}
+.row:hover { padding-left: 1rem; }
+.row p { margin: .2em 0; color: var(--mute); }
+.row .role { color: var(--ink); font-weight: 600; }
+
+/* 7. Journal & legal pages ------------------------------------------------- */
+article {
+  max-width: 46em;
+  margin: 2rem 0;
+  padding-left: 1.2rem;
+  border-left: 3px solid var(--c, var(--yel));
+}
+article p { color: var(--mute); }
+
+.legal h3 { margin-top: 1.8rem; }
+.legal p,
+.legal li { max-width: 46em; color: var(--mute); }
+
+/* 8. Games ----------------------------------------------------------------- */
+.game {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 1rem;
+  margin: 1.5rem 0 2.5rem;
+}
+.game canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #111;
+  border-radius: 2px;
+  touch-action: none;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: .8rem;
+}
+.bar span { font-family: Dosis, sans-serif; font-size: 1.2rem; }
+
+/* Unity WebGL frames (created by script.js) */
+.unity-title { margin-top: 3.5rem; }
+.unity-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  background: #111;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.unity-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.unity-placeholder {
+  margin: 0;
+  padding: 1rem;
+  text-align: center;
+  font: 300 1.5rem Dosis, sans-serif;
+  letter-spacing: .06em;
+  color: var(--mute);
+}
+.btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+/* 9. Forms ----------------------------------------------------------------- */
+form { display: grid; gap: 1rem; max-width: 560px; }
+label { display: grid; gap: .3rem; font-weight: 600; }
+input, select, textarea {
+  font: inherit;
+  padding: .7rem;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--mute);
+  border-radius: 3px;
+}
+.ok {
+  display: none;
+  max-width: 560px;
+  padding: 1rem;
+  border: 2px solid var(--grn);
+}
+.form-error {
+  display: none;
+  max-width: 560px;
+  padding: 1rem;
+  border: 2px solid var(--red);
+}
+
+/* 10. Social icons (rendered by script.js) --------------------------------- */
+.soc { display: flex; flex-wrap: wrap; gap: .6rem; }
+.soc a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  width: 44px;
+  height: 44px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: transform .25s, background .25s, color .25s;
+}
+.soc a:hover {
+  transform: translateY(-4px) rotate(-8deg);
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+.soc.lbl a { width: auto; padding: 0 1rem; border-radius: 30px; }
+.contact-links { margin: 1rem 0 2rem; }
+
+/* 11. Footer --------------------------------------------------------------- */
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem;
+  background: var(--foot);
+  color: var(--footink);
+}
+footer img { height: 110px; width: auto; }
+footer p { margin: 0; }
+footer a { text-decoration: none; }
+footer .soc a { color: var(--footink); }
+.footer-brand .soc { margin-top: .7rem; }
+
+.flinks { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-left: auto; }
+.flinks a:hover { text-decoration: underline; }
+
+.copy {
+  width: 100%;
+  padding-top: .8rem;
+  border-top: 1px solid #ddd;
+  font-size: .85rem;
+  color: #555;
+}
+
+/* 12. Cookie notice (created by script.js) --------------------------------- */
+.ck {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: .8rem 1rem calc(.8rem + env(safe-area-inset-bottom, 0px));
+  background: #000;
+  color: #f4f2ee;
+  animation: slideUp .6s 1s cubic-bezier(.2, .8, .2, 1) both;
+}
+.ck p { margin: 0; font-size: .95rem; }
+
+/* Scroll-reveal (classes added by script.js) */
+.rv { opacity: 0; transform: translateY(26px); transition: opacity .7s, transform .7s; }
+.rv.in { opacity: 1; transform: none; }
+
+/* 13. Animations ----------------------------------------------------------- */
+@keyframes pageIn  { from { opacity: 0; transform: translateY(14px); } }
+@keyframes fadeIn  { from { opacity: 0; } }
+@keyframes rise    { from { opacity: 0; transform: translateY(34px); } }
+@keyframes pop     { to   { transform: translate(-50%, -50%) scale(1); } }
+@keyframes splatFade { to { opacity: 0; } }
+@keyframes float   { 50%  { transform: translate(24px, -34px) rotate(28deg) scale(1.1); } }
+@keyframes slideUp { from { transform: translateY(100%); } }
+@keyframes pulse {
+  0%        { box-shadow: 0 0 0 0 rgba(238, 28, 46, .6); }
+  70%, 100% { box-shadow: 0 0 0 18px rgba(238, 28, 46, 0); }
+}
+
+.banner { animation: fadeIn 1.4s ease both; }
+
+/* 14. Responsive & reduced motion ------------------------------------------ */
+@media (max-width: 640px) {
+  .row { grid-template-columns: 1fr; }
+  nav .links { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rv { opacity: 1; transform: none; }
+  .sp { transform: translate(-50%, -50%) scale(1); }
+}
