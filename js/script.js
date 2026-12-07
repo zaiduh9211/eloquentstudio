@@ -267,9 +267,9 @@ function setupInkDodge() {
     ctx.lineWidth = 5;
     ctx.beginPath();
     ctx.moveTo(frameX + FRAME_HALF_WIDTH, FRAME_Y);
-    ctx.lineTo(frameX - FRAME_HALF_WIDTH, FRAME_Y);
-    ctx.lineTo(frameX - FRAME_HALF_WIDTH, FRAME_Y + 30);
     ctx.lineTo(frameX + FRAME_HALF_WIDTH, FRAME_Y + 30);
+    ctx.lineTo(frameX - FRAME_HALF_WIDTH, FRAME_Y + 30);
+    ctx.lineTo(frameX - FRAME_HALF_WIDTH, FRAME_Y);
     ctx.stroke();
   }
 
